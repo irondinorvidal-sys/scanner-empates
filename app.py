@@ -135,7 +135,7 @@ async def varrer_sofascore(browser, cfg, data_str, agora, logs):
     dados_ev, dados_odd = None, None
 
     async with async_playwright() as p_sofa:
-            context = await p_sofa.chromium.launch_persistent_context(
+        context = await p_sofa.chromium.launch_persistent_context(
             user_data_dir=pasta_perfil,
             executable_path="/usr/bin/chromium",
             headless=True,
