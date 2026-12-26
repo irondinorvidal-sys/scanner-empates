@@ -490,7 +490,7 @@ async def executar_varredura_v3(cfg):
     agora = datetime.now()
     todos_candidatos, logs = list(), list()
     async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
+            browser = await p.chromium.launch(executable_path="/usr/bin/chromium", headless=True, args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"])
         try:
             if cfg["fonte"] in ["Flashscore Web (Desktop)", "Todos (Flashscore + Sofascore)"]:
                 todos_candidatos.extend(await varrer_flashscore_desktop(browser, cfg, data_str, agora, logs))
