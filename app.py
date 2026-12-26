@@ -135,12 +135,15 @@ async def varrer_sofascore(browser, cfg, data_str, agora, logs):
     dados_ev, dados_odd = None, None
 
     async with async_playwright() as p_sofa:
-        context = await p_sofa.chromium.launch_persistent_context(
+            context = await p_sofa.chromium.launch_persistent_context(
             user_data_dir=pasta_perfil,
+            executable_path="/usr/bin/chromium",
             headless=True,
             viewport={"width": 1366, "height": 900},
-            args=["--disable-blink-features=AutomationControlled"]
+            args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-blink-features=AutomationControlled"]
         )
+
+
         page = context.pages[0] if context.pages else await context.new_page()
 
         async def capturar_respostas(response):
